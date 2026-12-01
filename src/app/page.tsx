@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { BookOpen, CheckCheck, Search, Wrench } from "lucide-react";
+import { BookOpen, CheckCheck, Wrench } from "lucide-react";
+import { GuideCard } from "@/components/guide-card";
 import { SearchFlow } from "@/components/search-flow";
 import { StructuredData } from "@/components/structured-data";
-import { guideLessons, guides } from "@/content/guides";
+import { areaSlugs, areas } from "@/content/areas";
+import { guides } from "@/content/guides";
 import { absoluteUrl, pageMetadata, siteDescription, siteName } from "@/lib/site";
 
 export const metadata = {
@@ -41,15 +43,16 @@ export default function Home() {
             <p>Pick a topic and go at your own pace.</p>
           </div>
           <div className="guide-cards">
-            {guides.map((guide) => (
-              <article className="panel topic-card" key={guide.slug}>
-                <div className="topic-card-top">
-                  <span className="topic-icon"><Search size={25} aria-hidden="true" /></span>
-                  <span className="topic-count">{guideLessons(guide).length} checkpoints</span>
-                </div>
-                <h3><Link href={`/guides/${guide.slug}`}>{guide.title}</Link></h3>
-                <p>{guide.intro}</p>
-              </article>
+            {guides.filter((guide) => !guide.area).map((guide) => (
+              <GuideCard key={guide.slug} guide={guide} />
+            ))}
+            {areaSlugs.map((area) => (
+              <section className="guide-group" key={area} aria-labelledby={`${area}-guides-heading`}>
+                <h3 id={`${area}-guides-heading`}><Link href={`/areas/${area}`}>{areas[area].title}</Link></h3>
+                {guides.filter((guide) => guide.area === area).map((guide) => (
+                  <GuideCard key={guide.slug} guide={guide} nested />
+                ))}
+              </section>
             ))}
           </div>
         </section>

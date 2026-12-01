@@ -8,6 +8,7 @@ export const seoGuide: Guide = {
   shortTitle: "SEO",
   description: "A 20-point SEO checklist with practical lessons for indexing, search previews, page structure, and performance.",
   intro: "Help search engines find your pages, understand what they’re about, and show them to the right people.",
+  diagram: "search-flow",
   sections: [
     {
       slug: "discovery",

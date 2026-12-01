@@ -100,10 +100,11 @@ export function Checklist({ guideSlug, sections }: { guideSlug: string; sections
                 <li className="checklist-row" key={lesson.slug}>
                   <Checkbox
                     className="checklist-checkbox"
+                    aria-label={`Mark ${lesson.title} as checked`}
                     isSelected={checked.has(lesson.slug)}
                     onChange={(next) => writeProgress(key, lesson.slug, next)}
                   >
-                    <Checkbox.Content aria-label={`Mark ${lesson.title} as checked`}>
+                    <Checkbox.Content>
                       <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
                     </Checkbox.Content>
                   </Checkbox>

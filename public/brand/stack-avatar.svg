@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img">
+<title>Stack to the Future avatar</title>
+<defs>
+  <linearGradient id="stack-top" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#faf5ff"/><stop offset="1" stop-color="#d7c2ff"/>
+  </linearGradient>
+  <linearGradient id="stack-base" x2="1" y2="0.5" gradientUnits="objectBoundingBox">
+    <stop stop-color="#cba1ff"/><stop offset="1" stop-color="#ffb683"/>
+  </linearGradient>
+  <linearGradient id="stack-fill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#b79bff" stop-opacity=".25"/><stop offset="1" stop-color="#b79bff" stop-opacity=".04"/>
+  </linearGradient>
+</defs><defs>
+  <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#151426"/><stop offset="1" stop-color="#292044"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop stop-color="#7758c3" stop-opacity=".64"/><stop offset="1" stop-color="#503389" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#dbcaff" stroke-opacity=".16"/>
+  </pattern>
+</defs>
+<rect width="1024" height="1024" fill="url(#night)"/>
+<rect x="0" width="1024" height="1024" fill="url(#grid)"/>
+<circle cx="512" cy="512" r="520" fill="url(#glow)"/>
+<g transform="translate(512 512)" fill="none" stroke="#d3c1ff" stroke-width="1.5">
+  <circle r="301.6" opacity=".18"/>
+  <circle r="374.4" opacity=".27" stroke-dasharray="5 13"/>
+  <ellipse rx="478.4" ry="192.4" transform="rotate(-28)" opacity=".48"/>
+  <ellipse rx="431.6" ry="166.4" transform="rotate(28)" opacity=".22"/>
+  <path d="M-431.6 0H-317.2M317.2 0H431.6" opacity=".55"/>
+</g>
+<circle cx="891.6" cy="304.0" r="4" fill="#ffb683"/>
+<circle cx="148.0" cy="714.8" r="3" fill="#d7c2ff"/><g transform="translate(208.8 221.8) scale(6.45)"><g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 57 47 77 82 57" fill="none" stroke="url(#stack-base)" stroke-width="5"/>
+  <path d="M12 45 47 65 82 45" fill="none" stroke="#bd9dff" stroke-width="5"/>
+  <path d="M12 33 47 13 82 33 47 53Z" fill="url(#stack-fill)" stroke="url(#stack-top)" stroke-width="5"/>
+  <path d="M46.5 27.5 56 33 46.5 38.5 37 33Z" fill="#ffb683"/>
+</g></g>
+</svg>

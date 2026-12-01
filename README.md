@@ -1,6 +1,6 @@
 # Stack to the Future
 
-A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Technical SEO is the first guide.
+A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Start with Technical SEO or Frontend Security.
 
 ## Run locally
 
@@ -17,7 +17,13 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run build` for the
 
 Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, and tool references. The same catalogue drives the pages, checklist, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
 
+To group guides under an area, register it in `src/content/areas.ts` and set `area` on each guide.
+
 Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
+
+## Social and brand assets
+
+Use the [brand kit](public/brand/README.md) for the avatar, banner, wordmark, and link preview. The [original Frontend Security transcription](docs/frontend-security-source.md) records the supplied checklist wording.
 
 ## Launch with a domain
 

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { GitBranch, ListChecks } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AccessFlow } from "@/components/access-flow";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Checklist } from "@/components/checklist";
 import { SearchFlow } from "@/components/search-flow";
 import { StructuredData } from "@/components/structured-data";
-import { findGuide, guideLessons, guides } from "@/content/guides";
+import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 type GuidePageProps = { params: Promise<{ guide: string }> };
@@ -38,7 +39,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
   return (
     <div className="shell guide-page">
-      <Breadcrumbs items={[{ label: guide.shortTitle, path }]} />
+      <Breadcrumbs items={guideBreadcrumbs(guide)} />
       {url && (
         <StructuredData data={{
           "@context": "https://schema.org",
@@ -67,7 +68,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <Checklist guideSlug={guide.slug} sections={sections} />
         </div>
         <aside className="guide-aside" aria-label="Guide resources">
-          {guide.slug === "seo" && <SearchFlow />}
+          {guide.diagram === "search-flow" && <SearchFlow />}
+          {guide.diagram === "access-flow" && <AccessFlow />}
           <section className="panel chapter-panel">
             <h2>On this checklist</h2>
             <ul>

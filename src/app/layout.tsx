@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
-import { Layers3 } from "lucide-react";
+import Image from "next/image";
 import { indexable, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +29,17 @@ export const metadata: Metadata = {
   verification: indexable && verification ? { google: verification } : undefined,
 };
 
+function Wordmark() {
+  return (
+    <Link href="/" className="wordmark">
+      <span className="brand-icon">
+        <Image src="/brand/stack-mark.svg" alt="" width={25} height={24} unoptimized />
+      </span>
+      {siteName}
+    </Link>
+  );
+}
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={`${bodyFont.variable} ${displayFont.variable}`}>
@@ -36,10 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Skip to content</a>
         <header className="site-header">
           <div className="shell site-nav">
-            <Link href="/" className="wordmark">
-              <span className="brand-icon"><Layers3 size={21} aria-hidden="true" /></span>
-              {siteName}
-            </Link>
+            <Wordmark />
             <nav aria-label="Main navigation" className="nav-links">
               <Link href="/#guides">Guides</Link>
               <Link href="/tools">Tools</Link>
@@ -49,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content" className="site-main" tabIndex={-1}>{children}</main>
         <footer className="site-footer">
           <div className="shell footer-inner">
-            <Link href="/" className="wordmark"><Layers3 size={20} aria-hidden="true" />{siteName}</Link>
+            <Wordmark />
             <p>A practical software engineering field guide.</p>
           </div>
         </footer>

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ExternalLink, GitBranch, Network } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AccessFlow } from "@/components/access-flow";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CrawlControls, SearchPreview } from "@/components/lesson-demos";
 import { StructuredData } from "@/components/structured-data";
-import { findGuide, guideLessons, guides } from "@/content/guides";
+import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { tools } from "@/content/tools";
 import { absoluteUrl, pageMetadata, siteName } from "@/lib/site";
 
@@ -55,7 +56,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   return (
     <div className="shell guide-page">
-      <Breadcrumbs items={[{ label: guide.shortTitle, path: guidePath }, { label: lesson.title, path }]} />
+      <Breadcrumbs items={[...guideBreadcrumbs(guide), { label: lesson.title, path }]} />
       {url && (
         <StructuredData data={{
           "@context": "https://schema.org",
@@ -86,6 +87,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </section>
             {lesson.demo === "search-preview" && <SearchPreview />}
             {lesson.demo === "crawl-controls" && <CrawlControls />}
+            {lesson.demo === "access-flow" && <AccessFlow />}
             <section>
               <h2>How to implement it</h2>
               <ol className="step-list">

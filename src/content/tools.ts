@@ -53,8 +53,50 @@ export const tools = {
     description: "Send requests and inspect status codes, headers, and response bodies in a visual workspace.",
     url: "https://learning.postman.com/docs/getting-started/first-steps/sending-the-first-request",
   },
+  "http-observatory": {
+    name: "MDN HTTP Observatory",
+    category: "Security",
+    description: "Review security headers and browser-facing settings on a public website you own.",
+    url: "https://developer.mozilla.org/en-US/observatory",
+  },
+  "supabase-local": {
+    name: "Supabase local development",
+    category: "Security",
+    description: "Develop and test database policies with isolated users and data.",
+    url: "https://supabase.com/docs/guides/local-development",
+  },
+  "github-secret-scanning": {
+    name: "GitHub Secret Scanning",
+    category: "Security",
+    description: "Review alerts for credentials accidentally committed to repositories you maintain.",
+    url: "https://docs.github.com/en/code-security/secret-scanning",
+  },
+  "claude-security-review": {
+    name: "Claude Code Security Review",
+    category: "Security",
+    description: "Anthropic’s optional GitHub Action for surfacing security findings in your pull requests.",
+    url: "https://github.com/anthropics/claude-code-security-review",
+  },
+  dependabot: {
+    name: "Dependabot",
+    category: "Security",
+    description: "Track dependency advisories and review automated update pull requests.",
+    url: "https://docs.github.com/en/code-security/dependabot",
+  },
+  "npm-audit": {
+    name: "npm audit",
+    category: "Security",
+    description: "Check installed dependencies against advisories from your npm registry.",
+    url: "https://docs.npmjs.com/cli/commands/npm-audit",
+  },
+  "stripe-cli": {
+    name: "Stripe CLI",
+    category: "HTTP & APIs",
+    description: "Send test webhook events to your local integration and inspect deliveries.",
+    url: "https://docs.stripe.com/stripe-cli",
+  },
 } as const;
 
 export type ToolId = keyof typeof tools;
 
-export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs"] as const;
+export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security"] as const;
