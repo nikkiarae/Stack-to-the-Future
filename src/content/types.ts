@@ -8,7 +8,7 @@ export type Resource = {
   url: string;
 };
 
-export type DemoId = DiagramId | "funnel" | "crawl-controls" | "search-preview";
+export type DemoId = DiagramId | "funnel" | "crawl-controls" | "search-preview" | "token-budget";
 
 export type CodeExample = { file: string; note: string; code: string };
 

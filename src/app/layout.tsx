@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
 import { SiteTelemetry } from "@/components/site-telemetry";
+import { ThemeControl } from "@/components/theme-control";
+import { themeBootstrap } from "@/lib/theme";
 import { indexable, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -43,7 +45,8 @@ function Wordmark() {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${bodyFont.variable} ${displayFont.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <header className="site-header">
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <nav aria-label="Main navigation" className="nav-links">
               <Link href="/guides">Guides</Link>
               <Link href="/tools">Tools</Link>
+              <ThemeControl />
             </nav>
           </div>
         </header>

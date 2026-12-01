@@ -61,6 +61,42 @@ export const diagrams = {
       { label: "Expired session", steps: [{ label: "Browser", detail: "Requests a private page." }, { label: "App server", detail: "Finds no valid session.", state: "stop" }, { label: "App UI", detail: "Prompts the user to sign in again." }], outcome: "The app returns no private data." },
     ],
   },
+  "ai-flow": {
+    title: "From a request to a grounded answer",
+    instruction: "Choose a request to see what goes into the model and what the app checks before returning a result.",
+    scenarios: [
+      { label: "Explain a concept", steps: [{ label: "Context", detail: "Add the task, a short example, and the intended audience." }, { label: "Model", detail: "Generate a plain-English explanation." }, { label: "Check", detail: "Inspect accuracy and whether the answer follows the format.", state: "pass" }], outcome: "The model produces a draft. The app decides when it is ready to show." },
+      { label: "Answer from a guide", steps: [{ label: "Context", detail: "Retrieve the relevant guide excerpts and their source IDs.", state: "pass" }, { label: "Model", detail: "Answer from the supplied excerpts and include citations." }, { label: "Check", detail: "Verify each cited ID belongs to the retrieved set.", state: "pass" }], outcome: "The app can show claims alongside their sources." },
+      { label: "Evidence is missing", steps: [{ label: "Context", detail: "No relevant source was retrieved.", state: "stop" }, { label: "Model", detail: "A grounded answer is unavailable.", state: "idle" }, { label: "Check", detail: "Return an explicit fallback or ask a follow-up." }], outcome: "The app can be useful by saying what information is missing." },
+    ],
+  },
+  "code-mode": {
+    title: "Direct tool calls or Code Mode?",
+    instruction: "Choose a task to compare individual tool calls with a bounded program composed from tools.",
+    scenarios: [
+      { label: "One lookup", steps: [{ label: "Model", detail: "Choose the help-article tool and its article ID." }, { label: "Host", detail: "Validate the ID and authorise the read.", state: "pass" }, { label: "Result", detail: "Return one article title." }], outcome: "A direct tool call is easy to inspect for a one-step task." },
+      { label: "Combine several lookups", steps: [{ label: "Model", detail: "Propose a short program using typed read-only functions." }, { label: "Sandbox", detail: "Run with a call budget, a time limit, and a narrow tool set.", state: "pass" }, { label: "Result", detail: "Return a compact list of titles." }], outcome: "Code Mode can combine results before sending them back to the model." },
+      { label: "Capability not granted", steps: [{ label: "Model", detail: "Propose an operation outside the available tool set." }, { label: "Host", detail: "Reject the operation before it crosses the capability boundary.", state: "stop" }, { label: "Result", detail: "Return an explicit error and preserve the original data.", state: "idle" }], outcome: "Only granted capabilities can be called." },
+    ],
+  },
+  "rendering-flow": {
+    title: "What runs where?",
+    instruction: "Choose a moment to follow the server and browser in a React Server Components framework.",
+    scenarios: [
+      { label: "First page load", steps: [{ label: "Server", detail: "Run Server Components and prepare HTML plus the component payload.", state: "pass" }, { label: "Browser", detail: "Display initial HTML and load the necessary Client Component JavaScript." }, { label: "Interaction", detail: "Hydration connects the Client Component event handlers.", state: "pass" }], outcome: "Initial HTML can include both Server and Client Component output." },
+      { label: "Change a local filter", steps: [{ label: "Server", detail: "No server request is needed for already loaded results.", state: "idle" }, { label: "Browser", detail: "The Client Component updates local state.", state: "pass" }, { label: "Interaction", detail: "The list re-renders from the new state.", state: "pass" }], outcome: "Browser state is enough for an existing list." },
+      { label: "Save a preference", steps: [{ label: "Browser", detail: "Send the intended change to the app server." }, { label: "Server", detail: "Authenticate, authorise, and validate before writing.", state: "pass" }, { label: "Browser update", detail: "Show success or a useful error after the response." }], outcome: "The client manages interaction. The server owns the durable write." },
+    ],
+  },
+  "integration-flow": {
+    title: "Follow a third-party API request",
+    instruction: "Select an outcome to see what the browser, app server, and vendor each do.",
+    scenarios: [
+      { label: "Vendor succeeds", steps: [{ label: "Browser", detail: "Request data from the app’s API." }, { label: "App server", detail: "Apply permissions, call the vendor, then validate and map its response.", state: "pass" }, { label: "Vendor", detail: "Returns a successful response before the deadline.", state: "pass" }], outcome: "The browser receives a small response shaped for the UI." },
+      { label: "Vendor is rate limited", steps: [{ label: "Browser", detail: "Show a friendly retry state if fresh data is unavailable." }, { label: "App server", detail: "Read Retry-After, and bound any retry by the operation’s safety and time budget." }, { label: "Vendor", detail: "Returns HTTP 429.", state: "stop" }], outcome: "Use a bounded retry or a safe fallback when the provider asks you to wait." },
+      { label: "Invalid response", steps: [{ label: "Browser", detail: "Show a recoverable error." }, { label: "App server", detail: "Reject a response that fails validation and record useful diagnostic metadata.", state: "stop" }, { label: "Vendor", detail: "Returns unexpected or incomplete data." }], outcome: "The vendor boundary prevents malformed data from entering the rest of the app." },
+    ],
+  },
 } satisfies Record<string, Diagram>;
 
 export type DiagramId = keyof typeof diagrams;

@@ -1,6 +1,6 @@
 # Stack to the Future
 
-A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Explore Technical SEO, Frontend Security, Browser Storage, React Builds, Product Analytics, Authentication, and Authorization.
+A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Explore Technical SEO, Frontend Security, Browser Storage, React Builds, Product Analytics, Authentication, Authorization, AI Engineering, Server and Client Components, and API Integrations.
 
 ## Run locally
 

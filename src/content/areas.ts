@@ -15,6 +15,14 @@ export const areas = {
     title: "Identity & access",
     description: "Learn how apps verify a user’s identity and decide what that user can do.",
   },
+  ai: {
+    title: "AI engineering",
+    description: "Understand models, prompts, tools, and how to measure what an AI system can do.",
+  },
+  integrations: {
+    title: "APIs & integrations",
+    description: "Connect your app to other services, handle failures, and verify the connection.",
+  },
 } as const;
 
 export type AreaSlug = keyof typeof areas;

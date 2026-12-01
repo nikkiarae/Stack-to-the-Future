@@ -47,23 +47,38 @@ export function filterCatalogue(catalogue: CatalogueGuide[], filter: {
   area: CatalogueArea | "";
   tag: TopicTag | "";
 }) {
-  const terms = normalise(filter.query).split(/\s+/).filter(Boolean);
-  const searching = terms.length > 0 || Boolean(filter.tag);
+  const query = normalise(filter.query);
+  const terms = query ? query.split(/\s+/) : [];
+  const inArea = catalogue.filter(({ card }) => !filter.area || card.area === filter.area);
+  if (terms.length === 0 && !filter.tag) {
+    return inArea.map(({ card }) => ({ card, lessons: [] }));
+  }
 
-  return catalogue.flatMap(({ card, shortTitle, description, lessons }) => {
-    if (filter.area && card.area !== filter.area) return [];
-    if (!searching) return [{ card, lessons: [] }];
-
+  const exactPhrase = (text: string) => terms.length > 1 && ` ${text} `.includes(` ${query} `);
+  const candidates = inArea.flatMap(({ card, shortTitle, description, lessons }) => {
     const guideText = normalise([card.slug, card.title, shortTitle, card.intro, description, catalogueAreaLabel(card.area), ...card.tags.map((tag) => tags[tag])].join(" "));
     const guideMatches = (!filter.tag || card.tags.includes(filter.tag)) && terms.every((term) => guideText.includes(term));
 
-    const matchingLessons = lessons.filter((lesson) => {
-      if (filter.tag && !lesson.tags.includes(filter.tag)) return false;
+    const matchingLessons = lessons.flatMap((lesson) => {
+      if (filter.tag && !lesson.tags.includes(filter.tag)) return [];
       const lessonText = normalise([lesson.slug, lesson.title, lesson.summary, ...lesson.tags.map((tag) => tags[tag])].join(" "));
-      return (terms.length === 0 || terms.some((term) => lessonText.includes(term))) &&
+      const matches = (terms.length === 0 || terms.some((term) => lessonText.includes(term))) &&
         terms.every((term) => lessonText.includes(term) || guideText.includes(term));
+      return matches ? [{ lesson, phrase: exactPhrase(lessonText) }] : [];
     });
 
-    return guideMatches || matchingLessons.length ? [{ card, lessons: matchingLessons }] : [];
+    return guideMatches || matchingLessons.length
+      ? [{ card, matchingLessons, guidePhrase: guideMatches && exactPhrase(guideText) }]
+      : [];
+  });
+
+  // Prefer a recognised multi-word topic over unrelated pages sharing individual words.
+  const hasPhraseMatch = candidates.some(({ guidePhrase, matchingLessons }) =>
+    guidePhrase || matchingLessons.some(({ phrase }) => phrase),
+  );
+
+  return candidates.flatMap(({ card, matchingLessons, guidePhrase }) => {
+    const lessons = matchingLessons.filter(({ phrase }) => !hasPhraseMatch || phrase).map(({ lesson }) => lesson);
+    return !hasPhraseMatch || guidePhrase || lessons.length > 0 ? [{ card, lessons }] : [];
   });
 }

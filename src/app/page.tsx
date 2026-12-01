@@ -17,7 +17,7 @@ const approaches = [
   { title: "Change a scenario", description: "Use an interactive diagram to see what changes and why.", href: "/guides/product-analytics/signup-funnels", Icon: Network },
 ];
 
-const featured = ["seo", "product-analytics", "authorization"].flatMap((slug) => {
+const featured = ["ai-engineering", "server-client-components", "api-integrations"].flatMap((slug) => {
   const guide = findGuide(slug);
   return guide ? [getGuideCard(guide)] : [];
 });

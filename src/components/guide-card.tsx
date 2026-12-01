@@ -1,4 +1,4 @@
-import { BookOpen, ChartNoAxesCombined, Database, Fingerprint, Package, Search, ShieldCheck } from "lucide-react";
+import { Blocks, BookOpen, Cable, Sparkles, ChartNoAxesCombined, Database, Fingerprint, Package, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { catalogueAreaLabel, type GuideCardData } from "@/content/catalogue";
 import { tags } from "@/content/tags";
@@ -11,6 +11,9 @@ const icons = {
   "product-analytics": ChartNoAxesCombined,
   authentication: Fingerprint,
   authorization: ShieldCheck,
+  "ai-engineering": Sparkles,
+  "server-client-components": Blocks,
+  "api-integrations": Cable,
 };
 
 export function GuideCard({ guide, heading = "h3" }: { guide: GuideCardData; heading?: "h2" | "h3" }) {

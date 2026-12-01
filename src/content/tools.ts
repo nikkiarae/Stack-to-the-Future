@@ -113,8 +113,26 @@ export const tools = {
     description: "Inspect product events, build funnels, and compare groups of users.",
     url: "https://posthog.com/docs/product-analytics",
   },
+  "mcp-inspector": {
+    name: "MCP Inspector",
+    category: "AI & integrations",
+    description: "List MCP capabilities and try controlled requests against a server you operate.",
+    url: "https://modelcontextprotocol.io/docs/tools/inspector",
+  },
+  "openai-tokenizer": {
+    name: "OpenAI Tokenizer",
+    category: "AI & integrations",
+    description: "See how supported models split a sample of text into tokens.",
+    url: "https://platform.openai.com/tokenizer",
+  },
+  openapi: {
+    name: "OpenAPI Specification",
+    category: "AI & integrations",
+    description: "Read the structure of machine-readable HTTP API contracts.",
+    url: "https://spec.openapis.org/oas/latest.html",
+  },
 } as const;
 
 export type ToolId = keyof typeof tools;
 
-export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security", "Build & analytics"] as const;
+export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security", "Build & analytics", "AI & integrations"] as const;
