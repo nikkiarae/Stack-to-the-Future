@@ -1,5 +1,6 @@
 import type { DiagramId } from "./diagrams";
 import type { AreaSlug } from "./areas";
+import type { TopicTag } from "./tags";
 import type { ToolId } from "./tools";
 
 export type Resource = {
@@ -15,6 +16,7 @@ export type Lesson = {
   slug: string;
   title: string;
   summary: string;
+  tags: TopicTag[];
   what: string;
   why: string;
   implementation: string[];
@@ -39,6 +41,7 @@ export type Guide = {
   shortTitle: string;
   description: string;
   intro: string;
+  tags: TopicTag[];
   area?: AreaSlug;
   diagram?: DemoId;
   relatedGuides?: string[];

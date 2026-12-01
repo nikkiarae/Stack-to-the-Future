@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/tools",
+    "/guides",
     ...areaSlugs.map((area) => `/areas/${area}`),
     ...guides.flatMap((guide) => [
       `/guides/${guide.slug}`,

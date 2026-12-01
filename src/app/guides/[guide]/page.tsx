@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Checklist } from "@/components/checklist";
 import { GuideDiagram } from "@/components/guide-diagram";
 import { RelatedGuides } from "@/components/related-guides";
+import { TopicLinks } from "@/components/topic-links";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
@@ -62,6 +63,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <span className="topic-icon"><ListChecks size={25} aria-hidden="true" /></span>
         <h1>{guide.title}</h1>
         <p className="page-intro">{guide.intro}</p>
+        <TopicLinks topics={guide.tags} />
       </header>
       {guide.diagram && <div className="guide-master-diagram"><GuideDiagram id={guide.diagram} /></div>}
       <div className="guide-layout">

@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const buildGuide: Guide = {
   slug: "build-react-repos",
+  tags: ["react", "typescript", "builds", "deployment", "testing"],
   title: "Compile and build React repositories",
   shortTitle: "React builds",
   description: "Learn how TypeScript checks, Vite bundling, production settings, and build verification work in a React repository.",
@@ -14,6 +15,7 @@ export const buildGuide: Guide = {
     lessons: [
       {
         slug: "type-checking",
+        tags: ["react", "typescript", "builds"],
         title: "Type-check the repository",
         summary: "Catch mismatched types before handing the app to the bundler.",
         what: "TypeScript checks that each piece fits its contract. A component that asks for a number should receive a number.",
@@ -35,6 +37,7 @@ export function Total({ amount }: TotalProps) {
       },
       {
         slug: "bundle-output",
+        tags: ["react", "builds", "deployment"],
         title: "Bundle the production app",
         summary: "Turn the source and its dependencies into files that can be deployed.",
         what: "The bundler prepares an app for delivery. It transforms JSX and TypeScript and works out which code and assets each page needs.",
@@ -55,6 +58,7 @@ export default defineConfig({
       },
       {
         slug: "build-settings",
+        tags: ["builds", "deployment", "security"],
         title: "Separate build settings from secrets",
         summary: "Choose which values can be baked into a browser bundle.",
         what: "A build setting is a value the build reads to decide what to produce. A public API address might be useful in the browser. A private API key belongs on the server.",
@@ -78,6 +82,7 @@ export default defineConfig(({ mode }) => {
       },
       {
         slug: "preview-build",
+        tags: ["builds", "deployment", "testing"],
         title: "Verify the production build",
         summary: "Run the built files locally and check the same paths a visitor will use.",
         what: "A build preview serves the output you just created. It lets you try the packaged app after development shortcuts are gone.",
@@ -104,6 +109,7 @@ void checkPreview();` },
 
 export const storageGuide: Guide = {
   slug: "browser-storage",
+  tags: ["browser-storage", "cookies"],
   title: "Browser storage checklist",
   shortTitle: "Browser storage",
   description: "Compare localStorage, sessionStorage, cookies, and IndexedDB with React examples and practical browser tests.",
@@ -116,6 +122,7 @@ export const storageGuide: Guide = {
     lessons: [
       {
         slug: "local-storage",
+        tags: ["browser-storage", "react"],
         title: "Save durable preferences with localStorage",
         summary: "Remember a small, non-sensitive value across visits.",
         what: "localStorage is a small drawer belonging to a website. The site can leave a preference there and read it when you come back.",
@@ -148,6 +155,7 @@ export function useDensity() {
       },
       {
         slug: "session-storage",
+        tags: ["browser-storage", "react"],
         title: "Keep a tab’s temporary state in sessionStorage",
         summary: "Restore a short-lived UI step during a reload in the same tab.",
         what: "sessionStorage is a small tray for the current tab. It normally stays during a reload and goes away when the page session ends.",
@@ -175,6 +183,7 @@ export function saveStep(step: 1 | 2 | 3) {
       },
       {
         slug: "cookies",
+        tags: ["browser-storage", "cookies", "privacy"],
         title: "Use cookies when a request needs the value",
         summary: "Share a short value with the server under browser-controlled rules.",
         what: "A cookie is a small note the browser may send with requests that match its scope.",
@@ -193,6 +202,7 @@ export function themeCookie(theme: Theme): string {
       },
       {
         slug: "indexeddb",
+        tags: ["browser-storage", "database"],
         title: "Store larger offline data with IndexedDB",
         summary: "Use an asynchronous browser database for structured records.",
         what: "IndexedDB is a small database inside the browser. It can store many objects, instead of a few strings in a drawer.",

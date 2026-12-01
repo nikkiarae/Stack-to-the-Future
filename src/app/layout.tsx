@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
+import { SiteTelemetry } from "@/components/site-telemetry";
 import { indexable, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="shell site-nav">
             <Wordmark />
             <nav aria-label="Main navigation" className="nav-links">
-              <Link href="/#guides">Guides</Link>
+              <Link href="/guides">Guides</Link>
               <Link href="/tools">Tools</Link>
             </nav>
           </div>
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <p>A practical software engineering field guide.</p>
           </div>
         </footer>
+        {process.env.VERCEL_ENV === "production" && <SiteTelemetry />}
       </body>
     </html>
   );

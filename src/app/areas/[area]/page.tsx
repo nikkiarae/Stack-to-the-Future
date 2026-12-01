@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { GuideCard } from "@/components/guide-card";
 import { areaSlugs, areas, isAreaSlug } from "@/content/areas";
+import { getGuideCard } from "@/content/catalogue";
 import { guides } from "@/content/guides";
 import { pageMetadata } from "@/lib/site";
 
@@ -40,7 +41,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
       <section className="area-guides" aria-labelledby="area-guides-heading">
         <div className="section-heading"><h2 id="area-guides-heading">{area.title} guides</h2></div>
         <div className="guide-cards">
-          {guides.filter((guide) => guide.area === area.slug).map((guide) => <GuideCard key={guide.slug} guide={guide} />)}
+          {guides.filter((guide) => guide.area === area.slug).map((guide) => <GuideCard key={guide.slug} guide={getGuideCard(guide)} />)}
         </div>
       </section>
     </div>

@@ -7,6 +7,7 @@ const accessDoc = ow + "Authorization_Cheat_Sheet.html";
 
 export const authenticationGuide: Guide = {
   slug: "authentication",
+  tags: ["authentication", "security"],
   title: "Authentication checklist",
   shortTitle: "Authentication",
   description: "Learn how React apps sign people in, check server sessions, handle expiry, and add stronger authentication.",
@@ -20,6 +21,7 @@ export const authenticationGuide: Guide = {
     lessons: [
       {
         slug: "sign-in-flow",
+        tags: ["authentication", "security"],
         title: "Wire up a sign-in flow",
         summary: "Use an identity provider or a trusted server to verify who is signing in.",
         what: "Signing in is how the app checks who you are. In a provider flow, a specialist service checks your identity and returns you to the app.",
@@ -36,6 +38,7 @@ export const authenticationGuide: Guide = {
       },
       {
         slug: "react-auth-provider",
+        tags: ["authentication", "react"],
         title: "Connect a React app to a hosted identity provider",
         summary: "Use the provider’s React SDK for sign-in and a browser login state.",
         what: "A hosted identity provider runs the sign-in screen and returns control to your app. Its React provider tells components when sign-in is loading, complete, or unavailable.",
@@ -74,6 +77,7 @@ export default function App() {
       },
       {
         slug: "session-lifecycle",
+        tags: ["authentication", "cookies", "security"],
         title: "Check session expiry and sign-out",
         summary: "Keep the server in charge of whether a session is current.",
         what: "A server session is a temporary pass. The server checks when it expires and can cancel it when you sign out.",
@@ -97,6 +101,7 @@ export function currentUser(session: StoredSession | null, now = Date.now()) {
       },
       {
         slug: "strong-sign-in",
+        tags: ["authentication", "security"],
         title: "Require stronger sign-in for sensitive actions",
         summary: "Use passkeys or additional verification when the action is sensitive.",
         what: "Extra verification is like asking for a second check before opening a safe. A passkey uses the device to prove you hold the right credential.",
@@ -116,6 +121,7 @@ export function hasRecentVerification(verifiedAt: number | null, now = Date.now(
       },
       {
         slug: "account-recovery",
+        tags: ["authentication", "security"],
         title: "Plan account recovery",
         summary: "Give people a safe way back into an account they control.",
         what: "Recovery is a spare route for someone who no longer has their usual sign-in method.",
@@ -139,6 +145,7 @@ export function hasRecentVerification(verifiedAt: number | null, now = Date.now(
 
 export const authorizationGuide: Guide = {
   slug: "authorization",
+  tags: ["authorization", "security", "testing"],
   title: "Authorization checklist",
   shortTitle: "Authorization",
   description: "Learn to check roles, ownership, workspace boundaries, and permission changes in React apps with server-side TypeScript.",
@@ -152,6 +159,7 @@ export const authorizationGuide: Guide = {
     lessons: [
       {
         slug: "resource-permissions",
+        tags: ["authorization", "security", "api"],
         title: "Check identity, action, and resource",
         summary: "Make the permission decision on the server for the particular record.",
         what: "Authorization is the rule that says which drawer you can open. A valid identity tells the app whose key you have.",
@@ -171,6 +179,7 @@ export function canEditDraft(actor: Actor | null, draft: Draft) {
       },
       {
         slug: "role-permissions",
+        tags: ["authorization", "security"],
         title: "Map roles to specific permissions",
         summary: "Give each tested role only the actions it needs.",
         what: "A role is a bundle of permissions. A reviewer might read and comment while an editor can also change an article.",
@@ -194,6 +203,7 @@ export function hasGrant(role: Role | null, action: Action) {
       },
       {
         slug: "workspace-boundaries",
+        tags: ["authorization", "security", "database"],
         title: "Keep workspaces isolated",
         summary: "Make sure workspace membership limits which records the server can use.",
         what: "A workspace is a shared room. An editor in one room does not automatically work in another.",
@@ -219,6 +229,7 @@ export async function readDocument(
       },
       {
         slug: "test-permissions",
+        tags: ["authorization", "security", "testing"],
         title: "Test allowed, denied, and revoked access",
         summary: "Turn the permission rules into regression checks.",
         what: "A permission table says who should get in. A test checks that the app still follows that table after changes.",

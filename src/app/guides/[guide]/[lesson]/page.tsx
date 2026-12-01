@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CodeExample } from "@/components/code-example";
 import { GuideDiagram } from "@/components/guide-diagram";
 import { RelatedGuides } from "@/components/related-guides";
+import { TopicLinks } from "@/components/topic-links";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { lessonExample } from "@/content/examples";
@@ -78,6 +79,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <p className="micro-label page-kicker">{group.title}</p>
             <h1>{lesson.title}</h1>
             <p className="page-intro">{lesson.summary}</p>
+            <TopicLinks topics={lesson.tags} />
           </header>
           <div className="lesson-content">
             <section className="plain-explanation">

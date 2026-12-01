@@ -21,9 +21,12 @@ export default function ToolsPage() {
           <h2>{category}</h2>
           <ul className="tools-grid">
             {Object.values(tools).filter((tool) => tool.category === category).map((tool) => (
-              <li className="panel tool-card" key={tool.name}>
-                <h3><a href={tool.url}>{tool.name}<ExternalLink size={15} aria-hidden="true" /></a></h3>
-                <p>{tool.description}</p>
+              <li key={tool.name}>
+                <a className="panel tool-card pressable-card" href={tool.url}>
+                  <h3>{tool.name}<ExternalLink size={17} aria-hidden="true" /></h3>
+                  <p>{tool.description}</p>
+                  <span className="card-open" aria-hidden="true">Open tool</span>
+                </a>
               </li>
             ))}
           </ul>

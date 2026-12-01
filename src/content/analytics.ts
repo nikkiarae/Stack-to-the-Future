@@ -4,6 +4,7 @@ const docs = "https://posthog.com/docs/";
 
 export const analyticsGuide: Guide = {
   slug: "product-analytics",
+  tags: ["analytics", "funnels", "privacy"],
   title: "Product analytics and event tracking",
   shortTitle: "Event tracking",
   description: "Design useful product events, choose client or server tracking, build PostHog funnels, and turn event data into website decisions.",
@@ -18,6 +19,7 @@ export const analyticsGuide: Guide = {
       lessons: [
         {
           slug: "event-plan",
+          tags: ["analytics", "typescript", "privacy"],
           title: "Design an event and property plan",
           summary: "Name events around meaningful actions and define what each property means.",
           what: "An event is a small record of something that happened. Its properties describe the details you’ll need later, like which button location was used.",
@@ -36,6 +38,7 @@ export type ProductEvent =
         },
         {
           slug: "client-server-events",
+          tags: ["analytics", "api"],
           title: "Choose client-side or server-side tracking",
           summary: "Track UI intent in React and durable outcomes after a server write.",
           what: "The browser can see that someone opened a form. The server can see whether their account was actually stored.",
@@ -67,6 +70,7 @@ export function publishAccountCreated(client: PostHog, signup: StoredSignup) {
         },
         {
           slug: "browser-events",
+          tags: ["analytics", "react"],
           title: "Capture a meaningful interaction in React",
           summary: "Send an event when the action actually happens, with a small, approved payload.",
           what: "A browser event comes from something the person does or sees on the page. React already has a moment when the interface opens the signup form.",
@@ -96,6 +100,7 @@ export function OpenSignup({ openSignup, placement, analyticsAllowed }: Props) {
         },
         {
           slug: "event-identity",
+          tags: ["analytics", "authentication", "privacy"],
           title: "Link allowed browser and server events",
           summary: "Join events only when you have a stable identifier and permission to make the connection.",
           what: "Two activity records can describe the same person. An analytics identifier tells the analytics tool which records belong together.",
@@ -117,6 +122,7 @@ export function resetAnalyticsIdentity(sdkStarted: boolean) {
         },
         {
           slug: "tracking-consent",
+          tags: ["analytics", "cookies", "browser-storage", "privacy"],
           title: "Respect analytics choices and storage settings",
           summary: "Decide what you collect, when tracking starts, and how someone can change their choice.",
           what: "An analytics setting tells the site whether it may collect optional usage data. A cookie or another storage mechanism may help the browser remember that choice.",
@@ -158,6 +164,7 @@ export function stopAnalytics() {
       lessons: [
         {
           slug: "signup-funnels",
+          tags: ["analytics", "funnels"],
           title: "Build a funnel in PostHog",
           summary: "Measure how many people move through a sequence such as signup.",
           what: "A funnel is a series of steps. It tells you how many people who started also reached each later step in order.",
@@ -181,6 +188,7 @@ export function signupRates(counts: Funnel) {
         },
         {
           slug: "segment-results",
+          tags: ["analytics", "funnels"],
           title: "Extract useful differences between segments",
           summary: "Compare meaningful groups before changing the whole website.",
           what: "A segment is a smaller group inside the data, like people who started signup on mobile.",
@@ -202,6 +210,7 @@ export function summariseSegments(rows: Segment[]) {
         },
         {
           slug: "data-decisions",
+          tags: ["analytics", "funnels", "testing"],
           title: "Turn a metric into a website decision",
           summary: "Use the data to choose a concrete hypothesis, change, and success measure.",
           what: "A metric points to something worth asking about. If mobile visitors stop moving at a particular step, find what could make that step difficult.",

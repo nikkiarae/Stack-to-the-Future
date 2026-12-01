@@ -4,6 +4,7 @@ const google = "https://developers.google.com/search/docs";
 
 export const seoGuide: Guide = {
   slug: "seo",
+  tags: ["seo", "indexing", "metadata", "performance", "accessibility"],
   title: "Technical SEO checklist",
   shortTitle: "SEO",
   description: "A 20-point SEO checklist with practical lessons for indexing, search previews, page structure, and performance.",
@@ -16,6 +17,7 @@ export const seoGuide: Guide = {
       lessons: [
         {
           slug: "noindex-tags",
+          tags: ["seo", "indexing", "metadata"],
           title: "Noindex tags",
           summary: "Decide which pages should stay out of search results.",
           what: "Imagine a library putting a note on a book that says, “You can read this here, but leave it out of the catalogue.” That’s what a noindex directive tells a search engine.",
@@ -29,6 +31,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "xml-sitemap",
+          tags: ["seo", "indexing"],
           title: "XML sitemap",
           summary: "Give search engines a list of the pages you want them to find.",
           what: "A sitemap is like handing a visitor a list of rooms in a big building. It lists the important public URLs on your site in a format crawlers understand.",
@@ -41,6 +44,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "canonical-tags",
+          tags: ["seo", "indexing", "metadata"],
           title: "Canonical tags",
           summary: "Point duplicate URLs to the preferred address for a page.",
           what: "If two doors lead to the same room, a canonical tag puts a sign on each door pointing to its main entrance.",
@@ -53,6 +57,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "search-console",
+          tags: ["seo", "indexing", "testing"],
           title: "Verify Search Console",
           summary: "Prove you own the site and see what Google sees.",
           what: "Search Console is a dashboard for your site in Google Search. Verifying ownership is like showing your library card before you can manage your account.",
@@ -65,6 +70,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "robots-txt",
+          tags: ["seo", "indexing"],
           title: "Robots.txt",
           summary: "Tell compliant crawlers which paths they may fetch.",
           what: "Think of robots.txt as a sign by the front door. It tells visiting robots which paths they should walk down.",
@@ -84,6 +90,7 @@ export const seoGuide: Guide = {
       lessons: [
         {
           slug: "meta-titles",
+          tags: ["seo", "metadata"],
           title: "Page titles",
           summary: "Give each important page a clear, distinctive title.",
           what: "The title tag is the label on the cover of a book. It’s what you see in a browser tab and one of the clues Google uses for the clickable title in search results.",
@@ -97,6 +104,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "meta-descriptions",
+          tags: ["seo", "metadata"],
           title: "Meta descriptions",
           summary: "Write a short summary that helps people choose your page.",
           what: "A meta description is the short blurb you might see under a search result’s title. Think of it as the back of a book in one or two sentences.",
@@ -110,6 +118,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "open-graph-image",
+          tags: ["seo", "metadata"],
           title: "Open Graph images",
           summary: "Give shared links a clear, recognisable preview.",
           what: "An Open Graph image is the picture attached to a link when someone shares it in a supporting app. It’s the thumbnail on the invitation.",
@@ -122,6 +131,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "schema-markup",
+          tags: ["seo", "metadata"],
           title: "Schema markup",
           summary: "Label facts so search engines can identify them reliably.",
           what: "Schema markup is like labelling a recipe card with fields for ingredients and cooking time. It gives software a predictable way to read facts from a page.",
@@ -140,6 +150,7 @@ export const seoGuide: Guide = {
       lessons: [
         {
           slug: "image-alt-text",
+          tags: ["seo", "accessibility"],
           title: "Image alt text",
           summary: "Describe informative images in words.",
           what: "Alt text is a short explanation of what a picture contributes. It lets someone who can’t see the image still get the information they need.",
@@ -152,6 +163,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "broken-links",
+          tags: ["seo", "testing"],
           title: "Broken links",
           summary: "Fix links that point to missing or unusable pages.",
           what: "A broken link is a sign pointing to a door that has disappeared. The browser might land on a 404 or another error.",
@@ -164,6 +176,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "header-hierarchy",
+          tags: ["seo", "accessibility"],
           title: "Heading hierarchy",
           summary: "Give every page an outline readers can follow.",
           what: "Page headings work like a table of contents. An H2 is a chapter under the page title and an H3 is a section inside that chapter.",
@@ -176,6 +189,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "backlink-strategy",
+          tags: ["seo"],
           title: "Backlink strategy",
           summary: "Create resources other sites will want to reference.",
           what: "A backlink is a link from another site to yours. It’s like someone pointing their readers to your guide because it helps answer a question.",
@@ -188,6 +202,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "url-slugs",
+          tags: ["seo", "indexing"],
           title: "Readable URL slugs",
           summary: "Make page addresses short, meaningful, and stable.",
           what: "A slug is the readable part of an address that names the page, such as broken-links in /guides/seo/broken-links.",
@@ -200,6 +215,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "internal-links",
+          tags: ["seo", "indexing", "accessibility"],
           title: "Internal links",
           summary: "Connect pages on your site that naturally belong together.",
           what: "An internal link is a sign from one page on your site to another. This checklist linking to its lessons is one example.",
@@ -212,6 +228,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "single-h1",
+          tags: ["seo", "accessibility"],
           title: "One clear H1 per page",
           summary: "Give the page a single, obvious main heading.",
           what: "The H1 is the name on the front of a page. It tells readers what room they’ve just walked into.",
@@ -230,6 +247,7 @@ export const seoGuide: Guide = {
       lessons: [
         {
           slug: "core-web-vitals",
+          tags: ["seo", "performance"],
           title: "Core Web Vitals",
           summary: "Measure how quickly and smoothly real visitors can use your pages.",
           what: "These are three ways to tell whether a page feels good to use. LCP measures when the main content appears, INP measures interaction responsiveness, and CLS measures unexpected jumps.",
@@ -242,6 +260,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "https",
+          tags: ["seo", "security", "deployment"],
           title: "Enforce HTTPS",
           summary: "Serve every public page over an encrypted connection.",
           what: "HTTPS is like putting a letter in a locked envelope on its way between your browser and a site. It helps prevent others along the route from reading or changing it.",
@@ -254,6 +273,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "image-compression",
+          tags: ["seo", "performance"],
           title: "Image compression",
           summary: "Reduce image download sizes while keeping them readable.",
           what: "Compression makes an image easier to carry across the internet. A phone also needs a smaller copy than a wide desktop display.",
@@ -266,6 +286,7 @@ export const seoGuide: Guide = {
         },
         {
           slug: "mobile-responsiveness",
+          tags: ["seo", "accessibility", "performance"],
           title: "Mobile responsiveness",
           summary: "Make the whole page usable on a small screen.",
           what: "A responsive page rearranges itself to fit the device. A wide row of cards can become a stack on a phone without losing any of the cards.",

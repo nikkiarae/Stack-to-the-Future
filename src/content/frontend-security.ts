@@ -5,6 +5,7 @@ const mdn = "https://developer.mozilla.org/en-US/docs/Web/HTTP/";
 
 export const frontendSecurityGuide: Guide = {
   slug: "frontend-security",
+  tags: ["security", "api", "testing"],
   area: "frontend",
   title: "Frontend security checklist",
   shortTitle: "Security",
@@ -19,6 +20,7 @@ export const frontendSecurityGuide: Guide = {
       lessons: [
         {
           slug: "verify-email",
+          tags: ["security", "authentication"],
           title: "Verify email addresses",
           summary: "Confirm that a new user controls the inbox they signed up with.",
           what: "If someone gives you a house address, you can mail them a note and ask them to read it back. Email verification uses a link or code to check who can open the inbox.",
@@ -31,6 +33,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "session-tokens",
+          tags: ["security", "authentication", "browser-storage"],
           title: "Keep session tokens out of localStorage",
           summary: "Keep long-lived or sensitive session credentials out of JavaScript-readable storage.",
           what: "A session token is like a key that lets you come back inside. localStorage is a drawer that scripts running in your page can open.",
@@ -43,6 +46,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "secure-cookies",
+          tags: ["security", "authentication", "cookies"],
           title: "Set secure session cookie flags",
           summary: "Control when browsers send session cookies and who can read them.",
           what: "Cookie flags are instructions stuck to a browser’s key. Secure means it travels over HTTPS, HttpOnly keeps it out of JavaScript, and SameSite controls when it travels with requests from another site.",
@@ -55,6 +59,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "admin-routes",
+          tags: ["security", "authorization"],
           title: "Protect admin routes",
           summary: "Check access on the server before showing or changing administrative data.",
           what: "Hiding a door from the map still leaves a door. An admin route is protected when the server checks who is at the door and what they’re allowed to do.",
@@ -67,6 +72,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "server-permissions",
+          tags: ["security", "authorization", "api"],
           title: "Enforce permissions on the server",
           summary: "Check the person, action, and specific resource on every protected request.",
           what: "Signing in tells the app who you are. Authorisation tells the app which locker you can open and whether you can look inside or change what’s there.",
@@ -80,6 +86,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "password-hashing",
+          tags: ["security", "authentication"],
           title: "Hash passwords securely",
           summary: "Use a vetted password-hashing method if you operate password sign-in.",
           what: "A password hash is like a fingerprint made from a password. The app checks the fingerprint when you sign in, without storing the original password.",
@@ -98,6 +105,7 @@ export const frontendSecurityGuide: Guide = {
       lessons: [
         {
           slug: "cors",
+          tags: ["security", "api"],
           title: "Tighten CORS settings",
           summary: "Choose which browser origins can read responses from your API.",
           what: "CORS is a browser rule that checks whether one website can read another website’s response. The API tells the browser which origins it permits.",
@@ -110,6 +118,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "cross-site-scripting",
+          tags: ["security", "react"],
           title: "Prevent cross-site scripting",
           summary: "Render content from users and third parties without letting it become executable code.",
           what: "A chat message belongs on the screen as words. Cross-site scripting happens when a browser accidentally treats someone’s content as instructions to run.",
@@ -122,6 +131,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "content-security-policy",
+          tags: ["security", "deployment"],
           title: "Add a Content Security Policy",
           summary: "Tell the browser where scripts and other page resources may come from.",
           what: "A Content Security Policy, or CSP, is a list that the browser checks before it loads or runs some of the things on a page.",
@@ -134,6 +144,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "csrf",
+          tags: ["security", "cookies"],
           title: "Protect state changes from CSRF",
           summary: "Check that cookie-authenticated changes came from an intended request.",
           what: "A browser may carry your sign-in cookie automatically. Cross-site request forgery is when another site causes that browser to send an action you did not intend.",
@@ -146,6 +157,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "clickjacking",
+          tags: ["security", "deployment"],
           title: "Control who can embed your pages",
           summary: "Protect sensitive pages from being framed by sites you haven’t approved.",
           what: "A frame lets one site show another site inside its page. Framing controls tell the browser who can do that with your app.",
@@ -164,6 +176,7 @@ export const frontendSecurityGuide: Guide = {
       lessons: [
         {
           slug: "row-level-security",
+          tags: ["security", "authorization", "database"],
           title: "Enable row-level security",
           summary: "Let the database restrict which records each signed-in user can access.",
           what: "A table is like a shelf of folders. Row-level security tells the database which folders each person may open or change.",
@@ -177,6 +190,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "parameterised-sql",
+          tags: ["security", "database"],
           title: "Use parameterised SQL queries",
           summary: "Send user values separately from the query the database should run.",
           what: "A database query is an instruction with blanks. A parameter fills in a blank with data while the instruction stays the same.",
@@ -189,6 +203,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "form-validation",
+          tags: ["security", "api", "react"],
           title: "Validate form inputs",
           summary: "Give quick browser feedback and enforce data rules on the server.",
           what: "If a form asks for a number, validation checks that you actually gave it one and that it fits the rules for that field.",
@@ -201,6 +216,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "rate-limiting",
+          tags: ["security", "api"],
           title: "Rate limit requests",
           summary: "Limit how often a caller can use an expensive or sensitive action.",
           what: "A rate limit works like taking turns. You can ask for another password reset, but the app may ask you to wait if you request too many in a short time.",
@@ -213,6 +229,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "file-uploads",
+          tags: ["security", "api"],
           title: "Validate file uploads",
           summary: "Check file size, type, access, and storage before accepting an upload.",
           what: "If the app asks for a photograph, it should check what was actually sent. A label saying photo doesn’t tell you what’s inside the file.",
@@ -225,6 +242,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "webhook-signatures",
+          tags: ["security", "api"],
           title: "Verify webhook signatures",
           summary: "Check that a webhook really came from the service that sent it.",
           what: "A webhook is a message from another service. A signature is like a special stamp you can verify before you act on the message.",
@@ -243,6 +261,7 @@ export const frontendSecurityGuide: Guide = {
       lessons: [
         {
           slug: "env-files",
+          tags: ["security", "deployment"],
           title: "Keep .env files out of Git",
           summary: "Track placeholder names and store real environment values somewhere private.",
           what: "An .env file can contain the keys the app needs. A Git history is shared, so putting real keys there can share them with everyone who can read the repo.",
@@ -255,6 +274,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "server-side-secrets",
+          tags: ["security", "api", "deployment"],
           title: "Keep API secrets on the server",
           summary: "Store privileged credentials in server-only code and deployment settings.",
           what: "Code sent to your browser is like a handout. Anyone who gets the handout can read it, so private keys belong somewhere the handout cannot reach.",
@@ -267,6 +287,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "production-debugging",
+          tags: ["security", "deployment"],
           title: "Disable production debugging",
           summary: "Show useful public errors while keeping internal details private.",
           what: "When your app breaks, visitors need a clear message. Developers can read more detail in a private workspace.",
@@ -279,6 +300,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "sensitive-logs",
+          tags: ["security", "privacy"],
           title: "Keep sensitive data out of logs",
           summary: "Keep diagnostic events useful while excluding credentials and unnecessary personal data.",
           what: "A log is the app’s diary. It may need to say that sign-in failed, but it doesn’t need to write down the person’s password.",
@@ -291,6 +313,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "security-code-review",
+          tags: ["security", "testing"],
           title: "Review code changes for security",
           summary: "Make security checks part of review and use automation to flag changes for a human.",
           what: "A code reviewer looks at what changed and asks questions like “who can do this?” and “what data could this reveal?” A review tool can suggest where to look.",
@@ -303,6 +326,7 @@ export const frontendSecurityGuide: Guide = {
         },
         {
           slug: "dependency-updates",
+          tags: ["security", "testing", "builds"],
           title: "Update dependencies",
           summary: "Track upstream fixes and upgrade the packages your app and tools depend on.",
           what: "Your app uses building blocks other people make. A dependency update brings in a newer version of a block.",

@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run build` for the
 
 ## Add a guide or lesson
 
-Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, tool references, and a TypeScript example with a suggested file path. Set a lesson demo or a guide-level diagram where an interaction clarifies the topic. The same catalogue drives the pages, checklist, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
+Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, tool references, and a TypeScript example with a suggested file path. Choose topic tags from `src/content/tags.ts` on both guides and lessons. Set a lesson demo or a guide-level diagram where an interaction clarifies the topic. The same catalogue drives the guide directory, checklists, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
 
 To group guides under an area, register it in `src/content/areas.ts` and set `area` on each guide.
 
@@ -31,6 +31,10 @@ Use the [brand kit](public/brand/README.md) for the avatar, banner, wordmark, an
 2. Check the live canonical URLs, `robots.txt`, `sitemap.xml`, and the social image at `/share-card`. The production sitemap lists the homepage, tools page, and every guide and lesson.
 3. Verify the domain in Google Search Console and submit the sitemap. For HTML-tag verification with a URL-prefix property, set `GOOGLE_SITE_VERIFICATION` to the tag’s content value in the production build environment.
 4. Use live URL inspection and PageSpeed Insights after launch. Real-user Core Web Vitals require a public site and enough visitor data.
+
+## Vercel tracking
+
+Enable [Web Analytics](https://vercel.com/docs/analytics/quickstart) and [Speed Insights](https://vercel.com/docs/speed-insights/quickstart) in the Vercel project, then deploy to production. The app loads both SDKs when the Vercel deployment environment is production. Guide search terms and other URL query strings and fragments are removed from the URLs sent by both SDKs.
 
 ## References
 

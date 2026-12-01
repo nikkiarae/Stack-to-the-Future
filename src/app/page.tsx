@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BookOpen, ChartNoAxesCombined, CheckCheck, Fingerprint, Package, PanelsTopLeft, Wrench } from "lucide-react";
+import { Braces, ListChecks, Network } from "lucide-react";
 import { GuideCard } from "@/components/guide-card";
 import { StructuredData } from "@/components/structured-data";
-import { areaSlugs, areas } from "@/content/areas";
-import { guides } from "@/content/guides";
+import { getGuideCard } from "@/content/catalogue";
+import { findGuide, guideLessons, guides } from "@/content/guides";
 import { absoluteUrl, pageMetadata, siteDescription, siteName } from "@/lib/site";
 
 export const metadata = {
@@ -11,81 +11,87 @@ export const metadata = {
   title: { absolute: siteName },
 };
 
-const referenceSteps = [
-  { label: "Work through the checklist", detail: "Keep track of what you’ve covered.", Icon: CheckCheck },
-  { label: "Open a lesson", detail: "See what it means and how to try it.", Icon: BookOpen },
-  { label: "Verify your work", detail: "Use a practical test and the right tool.", Icon: Wrench },
+const approaches = [
+  { title: "Work through a checklist", description: "Save your progress as you tackle a real engineering task.", href: "/guides/seo", Icon: ListChecks },
+  { title: "Try the code", description: "Copy the TypeScript and see which file it belongs in.", href: "/guides/build-react-repos/bundle-output", Icon: Braces },
+  { title: "Change a scenario", description: "Use an interactive diagram to see what changes and why.", href: "/guides/product-analytics/signup-funnels", Icon: Network },
 ];
 
-const areaIcons = {
-  frontend: PanelsTopLeft,
-  delivery: Package,
-  analytics: ChartNoAxesCombined,
-  identity: Fingerprint,
-};
+const featured = ["seo", "product-analytics", "authorization"].flatMap((slug) => {
+  const guide = findGuide(slug);
+  return guide ? [getGuideCard(guide)] : [];
+});
+const lessonCount = guides.reduce((total, guide) => total + guideLessons(guide).length, 0);
+
+function StackScene() {
+  return (
+    <div className="stack-scene" aria-hidden="true">
+      <div className="stack-orbit stack-orbit-one" />
+      <div className="stack-orbit stack-orbit-two" />
+      <div className="stack-orbit stack-orbit-three" />
+      <div className="stack-deck stack-deck-base" />
+      <div className="stack-deck stack-deck-mid" />
+      <div className="stack-deck stack-deck-top">
+        <div className="stack-core" />
+      </div>
+      <div className="stack-spark stack-spark-peach" />
+      <div className="stack-spark stack-spark-violet" />
+    </div>
+  );
+}
 
 export default function Home() {
   const url = absoluteUrl("/");
 
   return (
-    <div className="shell home">
+    <div className="landing">
       {url && <StructuredData data={{ "@context": "https://schema.org", "@type": "WebSite", name: siteName, url, description: siteDescription }} />}
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="micro-label hero-kicker">The software engineering field guide</p>
-          <h1>Stack to the<br /> <span>Future.</span></h1>
-          <p>Practical checklists, simple explanations, and tools to help you build with confidence.</p>
-          <div className="hero-actions">
-            <Link className="action-link action-link-primary" href="/guides/seo">Start with SEO</Link>
-            <Link className="action-link action-link-secondary" href="/tools">Explore tools</Link>
+      <section className="future-hero" aria-labelledby="hero-heading">
+        <div className="shell future-stage">
+          <div className="future-copy">
+            <p className="micro-label future-kicker">The software engineering field guide</p>
+            <h1 id="hero-heading">Stack to the<br /> <span>Future.</span></h1>
+            <p>Practical engineering checklists, code you can try, and diagrams that show how the pieces fit.</p>
+            <div className="hero-actions">
+              <Link className="action-link action-link-primary" href="/guides">Explore the guides</Link>
+              <a className="action-link action-link-secondary" href="#how-it-works">See how it works</a>
+            </div>
           </div>
+          <StackScene />
+          <p className="future-count"><strong>{guides.length} guides</strong><span />{lessonCount} lessons</p>
         </div>
-        <nav className="hero-topics" aria-label="Browse by area">
-          <h2>Browse by area</h2>
-          <ul>
-            {areaSlugs.map((area) => {
-              const Icon = areaIcons[area];
-              return (
-                <li key={area}>
-                  <Link href={`/areas/${area}`}><Icon size={20} aria-hidden="true" />{areas[area].title}</Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
       </section>
-      <div className="home-bottom" id="guides">
-        <section aria-labelledby="guides-heading">
-          <div className="section-heading">
-            <h2 id="guides-heading">Engineering guides</h2>
-            <p>Pick a topic and go at your own pace.</p>
+      <section className="landing-method" id="how-it-works" aria-labelledby="method-heading">
+        <div className="shell method-inner">
+          <div className="method-copy">
+            <h2 id="method-heading">From a checklist to working code.</h2>
+            <p>Start with what you need to check. Open a lesson when you want to understand it, see it in action, or test that your implementation works.</p>
           </div>
-          <div className="guide-cards">
-            {guides.filter((guide) => !guide.area).map((guide) => (
-              <GuideCard key={guide.slug} guide={guide} />
-            ))}
-            {areaSlugs.map((area) => (
-              <section className="guide-group" key={area} aria-labelledby={`${area}-guides-heading`}>
-                <h3 id={`${area}-guides-heading`}><Link href={`/areas/${area}`}>{areas[area].title}</Link></h3>
-                {guides.filter((guide) => guide.area === area).map((guide) => (
-                  <GuideCard key={guide.slug} guide={guide} nested />
-                ))}
-              </section>
-            ))}
-          </div>
-        </section>
-        <section className="quick-start" aria-labelledby="quick-start-heading">
-          <h2 id="quick-start-heading">How to use the guides</h2>
-          <ul>
-            {referenceSteps.map(({ label, detail, Icon }) => (
-              <li key={label}>
-                <Icon size={20} aria-hidden="true" />
-                <div><strong>{label}</strong><p>{detail}</p></div>
+          <ul className="method-stack">
+            {approaches.map(({ title, description, href, Icon }, index) => (
+              <li key={title} className="stack-reveal" data-level={index}>
+                <Link href={href} className="method-card pressable-card">
+                  <span className="topic-icon"><Icon size={22} aria-hidden="true" /></span>
+                  <span><strong>{title}</strong><span>{description}</span></span>
+                  <span className="card-open" aria-hidden="true">Open example</span>
+                </Link>
               </li>
             ))}
           </ul>
-        </section>
-      </div>
+        </div>
+      </section>
+      <section className="shell landing-featured" id="guides" aria-labelledby="featured-heading">
+        <div className="section-heading featured-heading">
+          <div>
+            <h2 id="featured-heading">Start with a guide</h2>
+            <p>Choose a task you’re working on today.</p>
+          </div>
+          <Link className="action-link action-link-light" href="/guides">Browse all guides</Link>
+        </div>
+        <div className="catalogue-grid">
+          {featured.map((guide) => <div className="stack-reveal" key={guide.slug}><GuideCard guide={guide} /></div>)}
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,20 +1,37 @@
-import { BookOpen, Search, ShieldCheck } from "lucide-react";
+import { BookOpen, ChartNoAxesCombined, Database, Fingerprint, Package, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { guideLessons } from "@/content/guides";
-import type { Guide } from "@/content/types";
+import { catalogueAreaLabel, type GuideCardData } from "@/content/catalogue";
+import { tags } from "@/content/tags";
 
-export function GuideCard({ guide, nested = false }: { guide: Guide; nested?: boolean }) {
-  const Heading = nested ? "h4" : "h3";
-  const Icon = guide.diagram === "access-flow" ? ShieldCheck : guide.diagram === "search-flow" ? Search : BookOpen;
+const icons = {
+  seo: Search,
+  "frontend-security": ShieldCheck,
+  "browser-storage": Database,
+  "build-react-repos": Package,
+  "product-analytics": ChartNoAxesCombined,
+  authentication: Fingerprint,
+  authorization: ShieldCheck,
+};
+
+export function GuideCard({ guide, heading = "h3" }: { guide: GuideCardData; heading?: "h2" | "h3" }) {
+  const Heading = heading;
+  const Icon = icons[guide.slug as keyof typeof icons] ?? BookOpen;
 
   return (
-    <article className="panel topic-card">
+    <Link className="panel topic-card pressable-card" href={`/guides/${guide.slug}`}>
       <div className="topic-card-top">
-        <span className="topic-icon"><Icon size={25} aria-hidden="true" /></span>
-        <span className="topic-count">{guideLessons(guide).length} checkpoints</span>
+        <span className="topic-icon"><Icon size={24} aria-hidden="true" /></span>
+        <span className="topic-count">{guide.lessonCount} checkpoints</span>
       </div>
-      <Heading className="topic-title"><Link href={`/guides/${guide.slug}`}>{guide.title}</Link></Heading>
+      <span className="card-area">{catalogueAreaLabel(guide.area)}</span>
+      <Heading className="topic-title">{guide.title}</Heading>
       <p>{guide.intro}</p>
-    </article>
+      <div className="card-bottom">
+        <span className="card-tags">
+          {guide.tags.slice(0, 2).map((tag) => <span key={tag}>{tags[tag]}</span>)}
+        </span>
+        <span className="card-open" aria-hidden="true">Open guide</span>
+      </div>
+    </Link>
   );
 }
