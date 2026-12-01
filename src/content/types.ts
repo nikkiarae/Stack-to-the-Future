@@ -1,3 +1,4 @@
+import type { DiagramId } from "./diagrams";
 import type { AreaSlug } from "./areas";
 import type { ToolId } from "./tools";
 
@@ -5,6 +6,10 @@ export type Resource = {
   label: string;
   url: string;
 };
+
+export type DemoId = DiagramId | "funnel" | "crawl-controls" | "search-preview";
+
+export type CodeExample = { file: string; note: string; code: string };
 
 export type Lesson = {
   slug: string;
@@ -17,7 +22,8 @@ export type Lesson = {
   related: string[];
   tools: ToolId[];
   reading: Resource;
-  demo?: "search-preview" | "crawl-controls" | "access-flow";
+  demo?: DemoId;
+  example?: CodeExample;
   repositoryUrl?: string;
 };
 
@@ -34,7 +40,8 @@ export type Guide = {
   description: string;
   intro: string;
   area?: AreaSlug;
-  diagram?: "search-flow" | "access-flow";
+  diagram?: DemoId;
+  relatedGuides?: string[];
   sections: GuideSection[];
   repositoryUrl?: string;
 };

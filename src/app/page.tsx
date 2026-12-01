@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { BookOpen, CheckCheck, Wrench } from "lucide-react";
+import { BookOpen, ChartNoAxesCombined, CheckCheck, Fingerprint, Package, PanelsTopLeft, Wrench } from "lucide-react";
 import { GuideCard } from "@/components/guide-card";
-import { SearchFlow } from "@/components/search-flow";
 import { StructuredData } from "@/components/structured-data";
 import { areaSlugs, areas } from "@/content/areas";
 import { guides } from "@/content/guides";
@@ -17,6 +16,13 @@ const referenceSteps = [
   { label: "Open a lesson", detail: "See what it means and how to try it.", Icon: BookOpen },
   { label: "Verify your work", detail: "Use a practical test and the right tool.", Icon: Wrench },
 ];
+
+const areaIcons = {
+  frontend: PanelsTopLeft,
+  delivery: Package,
+  analytics: ChartNoAxesCombined,
+  identity: Fingerprint,
+};
 
 export default function Home() {
   const url = absoluteUrl("/");
@@ -34,7 +40,19 @@ export default function Home() {
             <Link className="action-link action-link-secondary" href="/tools">Explore tools</Link>
           </div>
         </div>
-        <SearchFlow />
+        <nav className="hero-topics" aria-label="Browse by area">
+          <h2>Browse by area</h2>
+          <ul>
+            {areaSlugs.map((area) => {
+              const Icon = areaIcons[area];
+              return (
+                <li key={area}>
+                  <Link href={`/areas/${area}`}><Icon size={20} aria-hidden="true" />{areas[area].title}</Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </section>
       <div className="home-bottom" id="guides">
         <section aria-labelledby="guides-heading">

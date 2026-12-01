@@ -95,8 +95,26 @@ export const tools = {
     description: "Send test webhook events to your local integration and inspect deliveries.",
     url: "https://docs.stripe.com/stripe-cli",
   },
+  vite: {
+    name: "Vite",
+    category: "Build & analytics",
+    description: "Develop and bundle a production React application.",
+    url: "https://vite.dev/guide/",
+  },
+  typescript: {
+    name: "TypeScript",
+    category: "Build & analytics",
+    description: "Check the shapes and contracts your application code uses.",
+    url: "https://www.typescriptlang.org/docs/",
+  },
+  posthog: {
+    name: "PostHog",
+    category: "Build & analytics",
+    description: "Inspect product events, build funnels, and compare groups of users.",
+    url: "https://posthog.com/docs/product-analytics",
+  },
 } as const;
 
 export type ToolId = keyof typeof tools;
 
-export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security"] as const;
+export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security", "Build & analytics"] as const;

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ExternalLink, GitBranch, Network } from "lucide-react";
 import { notFound } from "next/navigation";
-import { AccessFlow } from "@/components/access-flow";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CrawlControls, SearchPreview } from "@/components/lesson-demos";
+import { CodeExample } from "@/components/code-example";
+import { GuideDiagram } from "@/components/guide-diagram";
+import { RelatedGuides } from "@/components/related-guides";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
+import { lessonExample } from "@/content/examples";
 import { tools } from "@/content/tools";
 import { absoluteUrl, pageMetadata, siteName } from "@/lib/site";
 
@@ -49,6 +51,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
   const path = `${guidePath}/${lesson.slug}`;
   const url = absoluteUrl(path);
   const allLessons = guideLessons(guide);
+  const example = lessonExample(guide.slug, lesson);
   const related = lesson.related.flatMap((slug) => {
     const entry = allLessons.find((otherLesson) => slug === otherLesson.slug);
     return entry ? [entry] : [];
@@ -85,15 +88,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
               <h2>Why it matters</h2>
               <p>{lesson.why}</p>
             </section>
-            {lesson.demo === "search-preview" && <SearchPreview />}
-            {lesson.demo === "crawl-controls" && <CrawlControls />}
-            {lesson.demo === "access-flow" && <AccessFlow />}
+            {lesson.demo && <GuideDiagram id={lesson.demo} />}
             <section>
               <h2>How to implement it</h2>
               <ol className="step-list">
                 {lesson.implementation.map((step) => <li key={step}>{step}</li>)}
               </ol>
             </section>
+            {example && <CodeExample example={example} />}
             <section>
               <h2>How to test it</h2>
               <ul className="step-list test-list">
@@ -124,6 +126,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
               {lesson.repositoryUrl && <li><a href={lesson.repositoryUrl}>Example repository<GitBranch size={15} aria-hidden="true" /></a></li>}
             </ul>
           </section>
+          <RelatedGuides slugs={guide.relatedGuides} />
           <Link className="action-link action-link-light" href={guidePath}>Back to the checklist</Link>
         </aside>
       </div>

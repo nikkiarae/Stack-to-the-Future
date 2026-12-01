@@ -11,6 +11,7 @@ export const frontendSecurityGuide: Guide = {
   description: "A 23-point web security checklist for frontend developers, with practical checks for browser controls, sessions, APIs, and the data layer.",
   intro: "Protect what people send, see, and do in your app. Start in the browser, then follow each request through the server and database.",
   diagram: "access-flow",
+  relatedGuides: ["authentication", "authorization", "browser-storage"],
   sections: [
     {
       slug: "identity",
@@ -258,11 +259,11 @@ export const frontendSecurityGuide: Guide = {
           summary: "Store privileged credentials in server-only code and deployment settings.",
           what: "Code sent to your browser is like a handout. Anyone who gets the handout can read it, so private keys belong somewhere the handout cannot reach.",
           why: "A privileged key in a browser bundle or JSON response can give viewers the same privileges as your app.",
-          implementation: ["Read privileged keys only in server code and call the provider from an authorised server handler.", "In Next.js, keep privileged values out of NEXT_PUBLIC_ variables, client props, responses, and error messages."],
+          implementation: ["Read privileged keys only in server code and call the provider from an authorised server handler.", "In Vite, keep privileged values out of VITE_-prefixed variables, browser props, responses, and error messages."],
           checks: ["Use a fake staging marker and check that it appears only where the server needs it.", "Inspect the browser’s loaded code and API responses for unexpected values or secret-shaped fields."],
           related: ["env-files", "webhook-signatures", "sensitive-logs"],
           tools: ["chrome-devtools", "github-secret-scanning"],
-          reading: { label: "Next.js environment variable guidance", url: "https://nextjs.org/docs/app/guides/environment-variables" },
+          reading: { label: "Vite environment variables and modes", url: "https://vite.dev/guide/env-and-mode" },
         },
         {
           slug: "production-debugging",

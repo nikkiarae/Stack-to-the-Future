@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { GitBranch, ListChecks } from "lucide-react";
 import { notFound } from "next/navigation";
-import { AccessFlow } from "@/components/access-flow";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Checklist } from "@/components/checklist";
-import { SearchFlow } from "@/components/search-flow";
+import { GuideDiagram } from "@/components/guide-diagram";
+import { RelatedGuides } from "@/components/related-guides";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
@@ -58,18 +58,17 @@ export default async function GuidePage({ params }: GuidePageProps) {
           },
         }} />
       )}
+      <header className="page-heading">
+        <span className="topic-icon"><ListChecks size={25} aria-hidden="true" /></span>
+        <h1>{guide.title}</h1>
+        <p className="page-intro">{guide.intro}</p>
+      </header>
+      {guide.diagram && <div className="guide-master-diagram"><GuideDiagram id={guide.diagram} /></div>}
       <div className="guide-layout">
         <div className="guide-main">
-          <header className="page-heading">
-            <span className="topic-icon"><ListChecks size={25} aria-hidden="true" /></span>
-            <h1>{guide.title}</h1>
-            <p className="page-intro">{guide.intro}</p>
-          </header>
           <Checklist guideSlug={guide.slug} sections={sections} />
         </div>
         <aside className="guide-aside" aria-label="Guide resources">
-          {guide.diagram === "search-flow" && <SearchFlow />}
-          {guide.diagram === "access-flow" && <AccessFlow />}
           <section className="panel chapter-panel">
             <h2>On this checklist</h2>
             <ul>
@@ -78,6 +77,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               ))}
             </ul>
           </section>
+          <RelatedGuides slugs={guide.relatedGuides} />
           {guide.repositoryUrl && <a className="action-link action-link-light" href={guide.repositoryUrl}><GitBranch size={18} aria-hidden="true" /> Guide repository</a>}
         </aside>
       </div>

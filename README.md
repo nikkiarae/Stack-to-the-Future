@@ -1,6 +1,6 @@
 # Stack to the Future
 
-A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Start with Technical SEO or Frontend Security.
+A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Explore Technical SEO, Frontend Security, Browser Storage, React Builds, Product Analytics, Authentication, and Authorization.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run build` for the
 
 ## Add a guide or lesson
 
-Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, and tool references. The same catalogue drives the pages, checklist, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
+Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, tool references, and a TypeScript example with a suggested file path. Set a lesson demo or a guide-level diagram where an interaction clarifies the topic. The same catalogue drives the pages, checklist, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
 
 To group guides under an area, register it in `src/content/areas.ts` and set `area` on each guide.
 
