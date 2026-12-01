@@ -1,0 +1,34 @@
+# Stack to the Future
+
+A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Technical SEO is the first guide.
+
+## Run locally
+
+Requires Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Run `npm run build` for the production build and `npm run typecheck` for TypeScript checks.
+
+## Add a guide or lesson
+
+Create a guide using the types in `src/content/types.ts` and register it in `src/content/guides.ts`. Each lesson has a stable slug, a simple explanation, its purpose, steps to implement and test it, related lesson slugs, and tool references. The same catalogue drives the pages, checklist, and sitemap. Register tool links in `src/content/tools.ts`. Add a `repositoryUrl` to a guide or lesson when there’s a relevant example repository.
+
+Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
+
+## Launch with a domain
+
+1. Configure the public HTTPS origin as `SITE_URL` in the production build environment. See `.env.example`. Development, unmatched Vercel environments, and builds without a public origin send `noindex`. Configure redirects from HTTP and alternate domains at the host.
+2. Check the live canonical URLs, `robots.txt`, `sitemap.xml`, and the social image at `/share-card`. The production sitemap lists the homepage, tools page, and every guide and lesson.
+3. Verify the domain in Google Search Console and submit the sitemap. For HTML-tag verification with a URL-prefix property, set `GOOGLE_SITE_VERIFICATION` to the tag’s content value in the production build environment.
+4. Use live URL inspection and PageSpeed Insights after launch. Real-user Core Web Vitals require a public site and enough visitor data.
+
+## References
+
+- [Next.js metadata and social images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+- [Tailwind CSS with Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
+- [HeroUI v3 quick start](https://heroui.com/en/docs/react/getting-started/quick-start)
+- [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
