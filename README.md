@@ -19,7 +19,7 @@ Create a guide using the types in `src/content/types.ts` and register it in `src
 
 To group guides under an area, register it in `src/content/areas.ts` and set `area` on each guide.
 
-Each lesson’s sidebar offers a copyable AI study prompt based on its implementation steps and checks. Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
+Each lesson’s sidebar offers a visible, copyable prompt for implementing the lesson in an existing project. Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
 
 ## Social and brand assets
 

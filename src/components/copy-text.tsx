@@ -10,7 +10,7 @@ export function CopyText({ text, kind }: { text: string; kind: "code" | "prompt"
       await navigator.clipboard.writeText(text);
       setStatus("Copied to clipboard.");
     } catch {
-      setStatus(kind === "prompt" ? "Open the prompt to copy it manually." : "Select the code to copy it manually.");
+      setStatus(`Select the ${kind} text to copy it manually.`);
     }
   }
 

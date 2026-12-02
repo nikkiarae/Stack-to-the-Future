@@ -11,7 +11,7 @@ import { TopicLinks } from "@/components/topic-links";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { lessonExample } from "@/content/examples";
-import { studyPrompt } from "@/content/study-prompt";
+import { implementationPrompt } from "@/content/implementation-prompt";
 import { tools } from "@/content/tools";
 import { absoluteUrl, pageMetadata, siteName } from "@/lib/site";
 
@@ -82,7 +82,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <h1>{lesson.title}</h1>
             <p className="page-intro">{lesson.summary}</p>
             <TopicLinks topics={lesson.tags} />
-            <a className="lesson-prompt-jump" href="#lesson-prompt">AI study prompt</a>
+            <a className="lesson-prompt-jump" href="#lesson-prompt">Implementation prompt</a>
           </header>
           <div className="lesson-content">
             <section className="plain-explanation">
@@ -119,8 +119,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </section>
           </div>
         </article>
-        <aside className="guide-aside lesson-aside" aria-label="Study prompt, related lessons and tools">
-          <LessonPrompt prompt={studyPrompt(lesson, example)} />
+        <aside className="guide-aside lesson-aside" aria-label="Implementation prompt, related lessons and tools">
+          <LessonPrompt prompt={implementationPrompt(lesson, example)} />
           {related.length > 0 && (
             <section className="panel related-panel">
               <h2><Network size={19} aria-hidden="true" /> How it connects</h2>

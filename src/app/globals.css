@@ -443,8 +443,7 @@ html[data-theme="dark"] .checklist-checkbox[data-selected="true"] [data-slot="ch
 .lesson-prompt .copy-code button { background: var(--selection); border-color: var(--selection); color: var(--selection-ink); min-height: 2.5rem; }
 .lesson-prompt .copy-code button:hover { background: var(--control-hover); border-color: var(--control-border); color: var(--ink); }
 .lesson-prompt .copy-code p { color: var(--muted-ink); max-width: none; text-align: left; }
-.lesson-prompt summary { padding-block: .5rem; width: fit-content; color: var(--violet); font-size: .875rem; font-weight: 750; cursor: pointer; }
-.lesson-prompt pre { margin-top: .2rem; max-height: 21rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--rule); border-radius: .45rem; padding: .65rem .7rem; background: var(--paper); font-family: var(--font-sans); font-size: .875rem; line-height: 1.6; }
+.lesson-prompt pre { margin-top: .7rem; max-block-size: calc(15lh + 1.3rem + 2px); overflow: auto; scrollbar-gutter: stable; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--rule); border-radius: .45rem; padding: .65rem .7rem; background: var(--paper); font-family: var(--font-sans); font-size: .875rem; line-height: 1.6; }
 .terminal-steps { display: grid; gap: .55rem; min-width: 0; }
 .terminal-steps li { padding: .72rem .85rem; border-radius: .5rem; border: 1px solid var(--rule); background: var(--paper); }
 .terminal-steps code { display: block; color: var(--violet); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
