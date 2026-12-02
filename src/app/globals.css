@@ -434,3 +434,22 @@ html[data-theme="dark"] .checklist-checkbox[data-selected="true"] [data-slot="ch
 @media (max-width: 560px) {
   .token-controls { grid-template-columns: minmax(0, 1fr); }
 }
+
+.lesson-prompt { padding: 1.15rem; border-color: var(--control-border); background: var(--tint); }
+.lesson-prompt h2 { display: flex; align-items: center; gap: .45rem; font-size: 1.14rem; font-weight: 750; }
+.lesson-prompt h2 svg { color: var(--violet); flex: none; }
+.lesson-prompt > p { margin-block: .55rem .75rem; color: var(--muted-ink); font-size: .875rem; line-height: 1.55; }
+.lesson-prompt .copy-code { justify-items: start; }
+.lesson-prompt .copy-code button { background: var(--selection); border-color: var(--selection); color: var(--selection-ink); min-height: 2.5rem; }
+.lesson-prompt .copy-code button:hover { background: var(--control-hover); border-color: var(--control-border); color: var(--ink); }
+.lesson-prompt .copy-code p { color: var(--muted-ink); max-width: none; text-align: left; }
+.lesson-prompt summary { padding-block: .5rem; width: fit-content; color: var(--violet); font-size: .875rem; font-weight: 750; cursor: pointer; }
+.lesson-prompt pre { margin-top: .2rem; max-height: 21rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--rule); border-radius: .45rem; padding: .65rem .7rem; background: var(--paper); font-family: var(--font-sans); font-size: .875rem; line-height: 1.6; }
+.terminal-steps { display: grid; gap: .55rem; min-width: 0; }
+.terminal-steps li { padding: .72rem .85rem; border-radius: .5rem; border: 1px solid var(--rule); background: var(--paper); }
+.terminal-steps code { display: block; color: var(--violet); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+.terminal-steps p { margin-top: .25rem; color: var(--muted-ink); font-size: .875rem; }
+.lesson-prompt-jump { display: none; }
+@media (max-width: 830px) {
+  .lesson-prompt-jump { display: inline-block; margin-top: .75rem; color: var(--violet); font-size: .9rem; font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+}

@@ -97,6 +97,26 @@ export const diagrams = {
       { label: "Invalid response", steps: [{ label: "Browser", detail: "Show a recoverable error." }, { label: "App server", detail: "Reject a response that fails validation and record useful diagnostic metadata.", state: "stop" }, { label: "Vendor", detail: "Returns unexpected or incomplete data." }], outcome: "The vendor boundary prevents malformed data from entering the rest of the app." },
     ],
   },
+  "git-flow": {
+    title: "Follow an edit through Git",
+    instruction: "Choose where the edit is now. See what Git will include in the next snapshot.",
+    scenarios: [
+      { label: "Edit a file", steps: [{ label: "Working tree", detail: "The file contains your latest edits.", state: "pass" }, { label: "Staging area", detail: "Git is still holding the previous version of this file.", state: "idle" }, { label: "Commit history", detail: "No new snapshot exists yet.", state: "idle" }], outcome: "Review the working diff to see the changes you can stage." },
+      { label: "Stage the edit", steps: [{ label: "Working tree", detail: "Your working file still contains the edits." }, { label: "Staging area", detail: "The chosen changes are ready for the next commit.", state: "pass" }, { label: "Commit history", detail: "The branch still points at its previous commit." }], outcome: "Review the staged diff before committing." },
+      { label: "Commit", steps: [{ label: "Working tree", detail: "Any edits outside staging remain local." }, { label: "Staging area", detail: "The selected changes become part of the snapshot." }, { label: "Commit history", detail: "The branch points to the new commit.", state: "pass" }], outcome: "Your local history records the change. Publishing it is a separate step." },
+      { label: "Merge conflict", steps: [{ label: "Branch", detail: "Two histories contain overlapping edits." }, { label: "Staging area", detail: "Git marks the paths that need a decision.", state: "stop" }, { label: "Commit history", detail: "The merge waits for a staged resolution and checks.", state: "idle" }], outcome: "Read both changes and test the combined behaviour before finishing the merge." },
+    ],
+  },
+  "containers-flow": {
+    title: "How an image becomes a running service",
+    instruction: "Choose a point in the workflow to see which tool is responsible for the outcome.",
+    scenarios: [
+      { label: "Build an image", steps: [{ label: "Source", detail: "A Dockerfile and build context describe what to package." }, { label: "Docker build", detail: "Create an image with the built app and its runtime.", state: "pass" }, { label: "Run", detail: "The image is ready to start or share." }], outcome: "A build produces an image you can run repeatedly." },
+      { label: "Run a local stack", steps: [{ label: "Compose file", detail: "Define service images, local ports, and dependencies." }, { label: "Docker Compose", detail: "Start services together on a shared network.", state: "pass" }, { label: "Service check", detail: "Run a request through the published app port." }], outcome: "Separate containers can work together without publishing every dependency." },
+      { label: "Roll out a release", steps: [{ label: "Registry", detail: "Supply a specific image version to deploy." }, { label: "Deployment", detail: "Replace Pods in line with the rollout settings.", state: "pass" }, { label: "Readiness", detail: "Direct normal Service traffic to ready Pods.", state: "pass" }], outcome: "Compare the running version and a smoke test before accepting the release." },
+      { label: "A Pod is unready", steps: [{ label: "Probe", detail: "The readiness check fails.", state: "stop" }, { label: "Service", detail: "The unready endpoint is removed from normal traffic.", state: "stop" }, { label: "Diagnosis", detail: "Inspect events and logs before changing the release." }], outcome: "A failed readiness check controls traffic. A separate liveness or startup failure can trigger a restart." },
+    ],
+  },
 } satisfies Record<string, Diagram>;
 
 export type DiagramId = keyof typeof diagrams;

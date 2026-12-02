@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CodeExample } from "@/components/code-example";
 import { GuideDiagram } from "@/components/guide-diagram";
+import { LessonPrompt } from "@/components/lesson-prompt";
 import { RelatedGuides } from "@/components/related-guides";
 import { TopicLinks } from "@/components/topic-links";
 import { StructuredData } from "@/components/structured-data";
 import { findGuide, guideBreadcrumbs, guideLessons, guides } from "@/content/guides";
 import { lessonExample } from "@/content/examples";
+import { studyPrompt } from "@/content/study-prompt";
 import { tools } from "@/content/tools";
 import { absoluteUrl, pageMetadata, siteName } from "@/lib/site";
 
@@ -80,6 +82,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <h1>{lesson.title}</h1>
             <p className="page-intro">{lesson.summary}</p>
             <TopicLinks topics={lesson.tags} />
+            <a className="lesson-prompt-jump" href="#lesson-prompt">AI study prompt</a>
           </header>
           <div className="lesson-content">
             <section className="plain-explanation">
@@ -97,6 +100,16 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 {lesson.implementation.map((step) => <li key={step}>{step}</li>)}
               </ol>
             </section>
+            {lesson.terminal && (
+              <section aria-labelledby="terminal-heading">
+                <h2 id="terminal-heading">Try it in a terminal</h2>
+                <ul className="terminal-steps">
+                  {lesson.terminal.map(({ command, purpose }) => (
+                    <li key={command}><code>{command}</code><p>{purpose}</p></li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {example && <CodeExample example={example} />}
             <section>
               <h2>How to test it</h2>
@@ -106,7 +119,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </section>
           </div>
         </article>
-        <aside className="guide-aside lesson-aside" aria-label="Related lessons and tools">
+        <aside className="guide-aside lesson-aside" aria-label="Study prompt, related lessons and tools">
+          <LessonPrompt prompt={studyPrompt(lesson, example)} />
           {related.length > 0 && (
             <section className="panel related-panel">
               <h2><Network size={19} aria-hidden="true" /> How it connects</h2>

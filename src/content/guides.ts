@@ -1,4 +1,6 @@
 import { aiGuide } from "./ai-engineering";
+import { dockerGuide } from "./docker-orchestration";
+import { gitGuide } from "./git";
 import { integrationsGuide } from "./api-integrations";
 import { renderingGuide } from "./server-client-components";
 import { analyticsGuide } from "./analytics";
@@ -9,7 +11,7 @@ import { frontendSecurityGuide } from "./frontend-security";
 import { seoGuide } from "./seo";
 import type { Guide } from "./types";
 
-export const guides: Guide[] = [seoGuide, frontendSecurityGuide, storageGuide, buildGuide, analyticsGuide, authenticationGuide, authorizationGuide, aiGuide, renderingGuide, integrationsGuide];
+export const guides: Guide[] = [seoGuide, frontendSecurityGuide, storageGuide, buildGuide, analyticsGuide, authenticationGuide, authorizationGuide, aiGuide, renderingGuide, integrationsGuide, gitGuide, dockerGuide];
 
 export function guideLessons(guide: Guide) {
   return guide.sections.flatMap((section) => section.lessons);

@@ -25,6 +25,7 @@ export type Lesson = {
   tools: ToolId[];
   reading: Resource;
   demo?: DemoId;
+  terminal?: { command: string; purpose: string }[];
   example?: CodeExample;
   repositoryUrl?: string;
 };

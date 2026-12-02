@@ -1,6 +1,6 @@
 # Stack to the Future
 
-A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Explore Technical SEO, Frontend Security, Browser Storage, React Builds, Product Analytics, Authentication, Authorization, AI Engineering, Server and Client Components, and API Integrations.
+A software engineering field guide with checklists, plain-English lessons, interactive examples, and developer tools. Explore Technical SEO, Frontend Security, Browser Storage, React Builds, Product Analytics, Authentication, Authorization, AI Engineering, Server and Client Components, API Integrations, Git, and Docker & Orchestration.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Create a guide using the types in `src/content/types.ts` and register it in `src
 
 To group guides under an area, register it in `src/content/areas.ts` and set `area` on each guide.
 
-Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
+Each lesson’s sidebar offers a copyable AI study prompt based on its implementation steps and checks. Checklist progress is saved in the reader’s browser. A lesson’s public URL and content are available without JavaScript.
 
 ## Social and brand assets
 

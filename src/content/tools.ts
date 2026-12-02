@@ -131,8 +131,44 @@ export const tools = {
     description: "Read the structure of machine-readable HTTP API contracts.",
     url: "https://spec.openapis.org/oas/latest.html",
   },
+  git: {
+    name: "Git",
+    category: "Source control & containers",
+    description: "Inspect repository history, record changes, and collaborate on branches.",
+    url: "https://git-scm.com/docs",
+  },
+  "github-docs": {
+    name: "GitHub pull requests",
+    category: "Source control & containers",
+    description: "Open, review, and track proposed changes in a shared repository.",
+    url: "https://docs.github.com/en/pull-requests",
+  },
+  docker: {
+    name: "Docker",
+    category: "Source control & containers",
+    description: "Build, inspect, and run portable container images.",
+    url: "https://docs.docker.com/get-started/",
+  },
+  "docker-compose": {
+    name: "Docker Compose",
+    category: "Source control & containers",
+    description: "Define and run a local stack of services.",
+    url: "https://docs.docker.com/compose/",
+  },
+  kind: {
+    name: "kind",
+    category: "Source control & containers",
+    description: "Create a local Kubernetes practice cluster using Docker containers as nodes.",
+    url: "https://kind.sigs.k8s.io/docs/user/quick-start/",
+  },
+  kubectl: {
+    name: "kubectl",
+    category: "Source control & containers",
+    description: "Inspect workloads, services, and rollouts in a Kubernetes cluster.",
+    url: "https://kubernetes.io/docs/reference/kubectl/",
+  },
 } as const;
 
 export type ToolId = keyof typeof tools;
 
-export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security", "Build & analytics", "AI & integrations"] as const;
+export const toolCategories = ["Search & markup", "Browser & performance", "HTTP & APIs", "Security", "Build & analytics", "AI & integrations", "Source control & containers"] as const;
